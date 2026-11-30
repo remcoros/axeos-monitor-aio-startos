@@ -49,6 +49,8 @@ Three unmodified upstream images run side by side, each in its own subcontainer,
 
 All three are built for x86_64 and aarch64; on a platform without a native build, StartOS runs an available image under emulation (`emulateMissing` is left at its default).
 
+Grafana starts the Prometheus datasource backend for the shipped dashboards and keeps its internal datasource for annotations. `GF_PLUGINS_DISABLE_PLUGINS` disables the other bundled datasource backends at startup. Custom dashboards that depend on those backends, such as InfluxDB or Loki, can no longer query them.
+
 Two oneshots run before the daemons and are the only things the package executes itself:
 
 | Oneshot            | Subcontainer | What it does                                                                                                              |
@@ -227,6 +229,7 @@ startos_managed_env_vars:
   - GF_ANALYTICS_FEEDBACK_LINKS_ENABLED
   - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH
   - GF_LOG_LEVEL
+  - GF_PLUGINS_DISABLE_PLUGINS
   - GF_SECURITY_ADMIN_PASSWORD # from grafana:store.json; Grafana applies it only when creating its database
 dependencies: []
 interfaces:

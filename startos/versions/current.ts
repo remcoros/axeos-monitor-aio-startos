@@ -1,18 +1,18 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '1.0.0:10',
+  version: '1.0.0:11',
   releaseNotes: {
     en_US:
-      'Requires StartOS 0.4.2 or later. New installs get a generated Grafana admin password in place of admin/admin, shown by the Grafana Credentials action. This update leaves an existing password as it is: if you still sign in with admin/admin, run Reset Admin Password now.',
+      'Updates to [Grafana 13.3.2](https://github.com/grafana/grafana/releases/tag/v13.3.2) with security fixes and [Prometheus 3.16.0](https://github.com/prometheus/prometheus/releases/tag/v3.16.0) with storage and query fixes. The AxeOS dashboards still use Prometheus and Grafana’s built-in annotations. Custom dashboards that use other bundled datasource backends, such as InfluxDB or Loki, can no longer query those sources.',
     es_ES:
-      'Requiere StartOS 0.4.2 o posterior. Las instalaciones nuevas reciben una contraseña de administrador de Grafana generada en lugar de admin/admin, que muestra la acción Credenciales de Grafana. Esta actualización no cambia una contraseña existente: si todavía inicia sesión con admin/admin, ejecute ahora Restablecer contraseña de administrador.',
+      'Actualiza a [Grafana 13.3.2](https://github.com/grafana/grafana/releases/tag/v13.3.2) con correcciones de seguridad y a [Prometheus 3.16.0](https://github.com/prometheus/prometheus/releases/tag/v3.16.0) con correcciones de almacenamiento y consultas. Los paneles de AxeOS siguen usando Prometheus y las anotaciones integradas de Grafana. Los paneles personalizados que usan otras fuentes de datos incluidas, como InfluxDB o Loki, ya no pueden consultarlas.',
     de_DE:
-      'Erfordert StartOS 0.4.2 oder neuer. Neue Installationen erhalten statt admin/admin ein generiertes Grafana-Administratorpasswort, das die Aktion Grafana-Zugangsdaten anzeigt. Dieses Update lässt ein bestehendes Passwort unverändert: Wenn du dich noch mit admin/admin anmeldest, führe jetzt Administrator-Passwort zurücksetzen aus.',
+      'Aktualisiert [Grafana auf 13.3.2](https://github.com/grafana/grafana/releases/tag/v13.3.2) mit Sicherheitskorrekturen und [Prometheus auf 3.16.0](https://github.com/prometheus/prometheus/releases/tag/v3.16.0) mit Korrekturen für Speicherung und Abfragen. Die AxeOS-Dashboards verwenden weiterhin Prometheus und die integrierten Grafana-Annotationen. Eigene Dashboards können andere mitgelieferte Datenquellen wie InfluxDB oder Loki nicht mehr abfragen.',
     pl_PL:
-      'Wymaga StartOS 0.4.2 lub nowszego. Nowe instalacje otrzymują wygenerowane hasło administratora Grafany zamiast admin/admin, wyświetlane przez akcję Dane logowania Grafany. Ta aktualizacja nie zmienia istniejącego hasła: jeśli nadal logujesz się jako admin/admin, uruchom teraz Zresetuj hasło administratora.',
+      'Aktualizuje [Grafanę do wersji 13.3.2](https://github.com/grafana/grafana/releases/tag/v13.3.2) z poprawkami bezpieczeństwa i [Prometheusa do wersji 3.16.0](https://github.com/prometheus/prometheus/releases/tag/v3.16.0) z poprawkami przechowywania danych i zapytań. Pulpity AxeOS nadal używają Prometheusa i wbudowanych adnotacji Grafany. Własne pulpity nie mogą już odpytywać innych dołączonych źródeł danych, takich jak InfluxDB lub Loki.',
     fr_FR:
-      'Nécessite StartOS 0.4.2 ou une version ultérieure. Les nouvelles installations reçoivent un mot de passe administrateur Grafana généré à la place d’admin/admin, affiché par l’action Identifiants Grafana. Cette mise à jour ne modifie pas un mot de passe existant : si vous vous connectez encore avec admin/admin, lancez maintenant Réinitialiser le mot de passe administrateur.',
+      'Met à jour [Grafana vers la version 13.3.2](https://github.com/grafana/grafana/releases/tag/v13.3.2) avec des correctifs de sécurité et [Prometheus vers la version 3.16.0](https://github.com/prometheus/prometheus/releases/tag/v3.16.0) avec des correctifs de stockage et de requêtes. Les tableaux de bord AxeOS utilisent toujours Prometheus et les annotations intégrées de Grafana. Les tableaux de bord personnalisés ne peuvent plus interroger les autres sources de données incluses, telles qu’InfluxDB ou Loki.',
   },
   migrations: {
     up: async () => {},

@@ -50,3 +50,4 @@ The **Prometheus** interface exposes the metrics database directly, for your own
 
 - Only the AxeOS versions offered in the Configure form are supported. A miner on a newer release is still read, but panels for any field the firmware moved will show "No data".
 - Miners are identified by IPv4 address. Hostnames and IPv6 addresses are not accepted.
+- Grafana keeps Prometheus and its built-in annotations. Custom dashboards that use other bundled datasource backends, such as InfluxDB or Loki, can no longer query those sources.
