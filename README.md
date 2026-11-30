@@ -49,6 +49,10 @@ Three unmodified upstream images run side by side, each in its own subcontainer,
 
 All three are built for x86_64 and aarch64; on a platform without a native build, StartOS runs an available image under emulation (`emulateMissing` is left at its default).
 
+Grafana starts the Prometheus datasource backend for the shipped dashboards and keeps its internal datasource for annotations. `GF_PLUGINS_DISABLE_PLUGINS` skips the unused bundled datasource backends and the optional Drilldown and Advisor apps. Previously downloaded app files and settings stay in the Grafana volume.
+
+Grafana skips automatic plugin installation, update checks, and remote signing-key retrieval. It verifies plugin signatures using local keys. Usage reporting, Gravatar lookups, and the Grafana news feed are disabled. The Advisor backend still runs: on an install where its checks ran before, Grafana repeats them weekly, and its plugin check queries Grafana.com.
+
 Two oneshots run before the daemons and are the only things the package executes itself:
 
 | Oneshot            | Subcontainer | What it does                                                                                                              |
@@ -189,6 +193,8 @@ Nothing has to be re-entered after a restore, and no miner has to be reachable f
 4. **Prometheus retention, storage sizing and remote write are not configurable** through StartOS; upstream defaults apply. Change them by editing `prometheus.yml` directly.
 5. **No alerting is provisioned.** The datasource sets `manageAlerts: true`, so Grafana's alerting UI works, but no rules ship with the package.
 6. **Miners are addressed by IPv4 only.** The Configure action validates against an IPv4 pattern; hostnames and IPv6 addresses are rejected. Give each miner a DHCP reservation: the address is also the `instance` label, so a miner that moves becomes a new series and its history splits in two, the old half staying under the old label.
+7. **Of the datasource types Grafana bundles, only Prometheus and Alertmanager can be added.** InfluxDB, Loki, MySQL, PostgreSQL and the other bundled types with a server-side backend are disabled: Grafana leaves them out of its datasource list and plugin catalog, and a dashboard panel or alert rule that queries one fails.
+8. **Grafana's plugin installation, update, and removal controls are disabled**, along with the Drilldown and Advisor apps, external snapshots, and Grafana Cloud Migration. Opening the online plugin catalog or **Connections → Add new connection** can still contact Grafana.com. Use **Connections → Data sources → Add new data source** to browse the local datasource list.
 
 ---
 
@@ -225,9 +231,17 @@ startos_managed_env_vars:
   - GF_ANALYTICS_CHECK_FOR_UPDATES
   - GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES
   - GF_ANALYTICS_FEEDBACK_LINKS_ENABLED
+  - GF_CLOUD_MIGRATION_ENABLED
   - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH
   - GF_LOG_LEVEL
+  - GF_NEWS_NEWS_FEED_ENABLED
+  - GF_PLUGINS_DISABLE_PLUGINS
+  - GF_PLUGINS_PLUGIN_ADMIN_ENABLED
+  - GF_PLUGINS_PREINSTALL_DISABLED
+  - GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED
   - GF_SECURITY_ADMIN_PASSWORD # from grafana:store.json; Grafana applies it only when creating its database
+  - GF_SECURITY_DISABLE_GRAVATAR
+  - GF_SNAPSHOTS_EXTERNAL_ENABLED
 dependencies: []
 interfaces:
   ui: { type: ui, port: 3000 } # Grafana; requires a Grafana login

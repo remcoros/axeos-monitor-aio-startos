@@ -13,11 +13,11 @@ export const manifest = setupManifest({
   volumes: ['grafana', 'prometheus'],
   images: {
     grafana: {
-      source: { dockerTag: 'grafana/grafana:13.3.0' },
+      source: { dockerTag: 'grafana/grafana:13.3.2' },
       arch: ['x86_64', 'aarch64'],
     },
     prometheus: {
-      source: { dockerTag: 'prom/prometheus:v3.15.1' },
+      source: { dockerTag: 'prom/prometheus:v3.16.0' },
       arch: ['x86_64', 'aarch64'],
     },
     'json-exporter': {

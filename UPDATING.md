@@ -38,6 +38,9 @@ A fourth version matters and is not an image: the AxeOS (ESP-Miner) firmware rel
 
 Edit the matching `dockerTag` in `startos/manifest/index.ts`.
 
+- **Grafana:** Check the new image's `plugin.json` files for datasources with `backend: true`. Update `GF_PLUGINS_DISABLE_PLUGINS` in `startos/main.ts` for unused bundled backends. Keep `prometheus` for dashboard queries and `grafana` for built-in annotations.
+- **Prometheus:** Also set `jsonData.prometheusVersion` in `assets/grafana/provisioning/datasources/prometheus.yml` to the new version without the leading `v`.
+
 ## Adding an AxeOS release
 
 Only needed when a release changes the `/api/system/info` payload the exporter reads (`2.11` moved `bestDiff` and `bestSessionDiff` from labels to values, for example). Four edits, all required:
