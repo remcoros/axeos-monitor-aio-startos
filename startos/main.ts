@@ -168,15 +168,27 @@ export const main = sdk.setupMain(async ({ effects }) => {
           GF_ANALYTICS_CHECK_FOR_UPDATES: 'false',
           GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: 'false',
           GF_ANALYTICS_FEEDBACK_LINKS_ENABLED: 'false',
+          GF_CLOUD_MIGRATION_ENABLED: 'false',
           GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH:
             '/etc/grafana/dashboards/axeos.json',
           GF_LOG_LEVEL: 'warn',
-          // Keep Prometheus for the dashboard queries and Grafana for annotations.
+          GF_NEWS_NEWS_FEED_ENABLED: 'false',
+          GF_PLUGINS_PLUGIN_ADMIN_ENABLED: 'false',
+          GF_PLUGINS_PREINSTALL_DISABLED: 'true',
+          GF_PLUGINS_PUBLIC_KEY_RETRIEVAL_DISABLED: 'true',
+          GF_SECURITY_DISABLE_GRAVATAR: 'true',
+          GF_SNAPSHOTS_EXTERNAL_ENABLED: 'false',
+          // Also skip optional apps that older installs may have downloaded.
           GF_PLUGINS_DISABLE_PLUGINS: [
             'cloudwatch',
             'elasticsearch',
+            'grafana-advisor-app',
             'grafana-azure-monitor-datasource',
+            'grafana-exploretraces-app',
+            'grafana-lokiexplore-app',
+            'grafana-metricsdrilldown-app',
             'grafana-postgresql-datasource',
+            'grafana-pyroscope-app',
             'grafana-pyroscope-datasource',
             'grafana-testdata-datasource',
             'graphite',
