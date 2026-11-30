@@ -1,4 +1,6 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
+import { rm } from 'node:fs/promises'
+import { sdk } from '../sdk'
 
 export const current = VersionInfo.of({
   version: '1.0.0:11',
@@ -15,7 +17,15 @@ export const current = VersionInfo.of({
       'Met à jour Grafana vers la version 13.3.2 avec des correctifs de sécurité ([13.3.1](https://github.com/grafana/grafana/releases/tag/v13.3.1), [13.3.2](https://github.com/grafana/grafana/releases/tag/v13.3.2)) et [Prometheus vers la version 3.16.0](https://github.com/prometheus/prometheus/releases/tag/v3.16.0) avec des correctifs de stockage et de requêtes. La plupart des sources de données intégrées à Grafana, comme InfluxDB et Loki, sont désormais désactivées : les tableaux de bord et les règles d’alerte qui en interrogent une cessent de fonctionner. Les tableaux de bord AxeOS ne sont pas concernés.\n\nGrafana ne télécharge plus de plugins en arrière-plan. Les applications facultatives Drilldown et Advisor, l’installation et la suppression de plugins dans Grafana, les instantanés externes et Grafana Cloud Migration sont désactivés.',
   },
   migrations: {
-    up: async () => {},
+    up: async () => {
+      // Grafana prefers these volume copies to the image's bundled plugins.
+      for (const id of ['prometheus', 'canvas']) {
+        await rm(sdk.volumes.grafana.subpath(`var/lib/grafana/plugins/${id}`), {
+          recursive: true,
+          force: true,
+        })
+      }
+    },
     down: IMPOSSIBLE,
   },
 })

@@ -51,7 +51,7 @@ All three are built for x86_64 and aarch64; on a platform without a native build
 
 Grafana starts the Prometheus datasource backend for the shipped dashboards and keeps its internal datasource for annotations. `GF_PLUGINS_DISABLE_PLUGINS` skips the unused bundled datasource backends and the optional Drilldown and Advisor apps. Previously downloaded app files and settings stay in the Grafana volume.
 
-Grafana skips automatic plugin installation, update checks, and remote signing-key retrieval. It verifies plugin signatures using local keys. Usage reporting, Gravatar lookups, and the Grafana news feed are disabled.
+Grafana skips automatic plugin installation, update checks, and remote signing-key retrieval. It verifies plugin signatures using local keys. Usage reporting, Gravatar lookups, and the Grafana news feed are disabled. The Advisor backend still runs: on an install where its checks ran before, Grafana repeats them weekly, and its plugin check queries Grafana.com.
 
 Two oneshots run before the daemons and are the only things the package executes itself:
 
@@ -194,7 +194,7 @@ Nothing has to be re-entered after a restore, and no miner has to be reachable f
 5. **No alerting is provisioned.** The datasource sets `manageAlerts: true`, so Grafana's alerting UI works, but no rules ship with the package.
 6. **Miners are addressed by IPv4 only.** The Configure action validates against an IPv4 pattern; hostnames and IPv6 addresses are rejected. Give each miner a DHCP reservation: the address is also the `instance` label, so a miner that moves becomes a new series and its history splits in two, the old half staying under the old label.
 7. **Of the datasource types Grafana bundles, only Prometheus and Alertmanager can be added.** InfluxDB, Loki, MySQL, PostgreSQL and the other bundled types with a server-side backend are disabled: Grafana leaves them out of its datasource list and plugin catalog, and a dashboard panel or alert rule that queries one fails.
-8. **Grafana's plugin installation, update, and removal controls are disabled**, along with external snapshots and Grafana Cloud Migration. Opening the online plugin catalog or **Connections → Add new connection** can still contact Grafana.com. Use **Connections → Data sources → Add data source** to browse the local datasource list.
+8. **Grafana's plugin installation, update, and removal controls are disabled**, along with the Drilldown and Advisor apps, external snapshots, and Grafana Cloud Migration. Opening the online plugin catalog or **Connections → Add new connection** can still contact Grafana.com. Use **Connections → Data sources → Add new data source** to browse the local datasource list.
 
 ---
 
